@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffcc00">
+  <title>MTN Data Hub</title>
+  <style>
+    :root{--yellow:#ffcc00;--ink:#161616;--muted:#626262;--line:#e7e7e7;--bg:#f7f7f7}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--yellow);padding:24px 18px 28px} .wrap{max-width:760px;margin:auto} .brand{font-weight:800;font-size:1.35rem} .brand span{display:inline-block;background:#111;color:#fff;padding:4px 8px;border-radius:7px;margin-right:8px;font-size:.85rem}
+    header h1{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.12;margin:28px 0 8px} header p{margin:0;color:#303030}
+    main{padding:20px 14px 40px}.panel{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #00000008}
+    h2{font-size:1.15rem;margin:0 0 16px} .field{margin-bottom:15px} label{display:block;font-weight:650;font-size:.92rem;margin-bottom:7px} input,select{width:100%;font:inherit;padding:13px 12px;border:1px solid #cfcfcf;border-radius:10px;background:#fff;color:var(--ink)}
+    .hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}.btn{width:100%;border:0;border-radius:11px;padding:14px;background:#171717;color:#fff;font:inherit;font-weight:750;cursor:pointer}.notice{margin-top:15px;padding:12px;border-radius:10px;background:#fff8d8;color:#4a3b00;font-size:.9rem;line-height:1.45}
+    footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><span>MTN</span> DATA HUB</div>
+    <h1>Stay connected.<br>Choose your data bundle.</h1>
+    <p>Simple, convenient data bundle requests.</p>
+  </div></header>
+  <main><section class="panel" aria-labelledby="order-title">
+    <h2 id="order-title">Request a data bundle</h2>
+    <form id="bundle-form">
+      <div class="field"><label for="phone">Recipient phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0241234567" required pattern="0[0-9]{9}"><p class="hint">Enter a Ghanaian number starting with 0.</p></div>
+      <div class="field"><label for="bundle">Select a bundle</label><select id="bundle" name="bundle" required><option value="">Choose a bundle</option><option>1 GB</option><option>2 GB</option><option>3 GB</option><option>5 GB</option><option>10 GB</option><option>Other / confirm availability</option></select></div>
+      <div class="field"><label for="network">Network</label><select id="network" name="network" required><option value="">Choose network</option><option value="MTN">MTN Ghana</option></select></div>
+      <button class="btn" type="submit">Continue</button>
+    </form>
+    <div class="notice" id="notice" role="status">Demo page only: bundle prices, payment, and delivery are not connected yet. Do not enter payment details here.</div>
+  </section></main>
+  <footer>MTN Data Hub · Ghana</footer>
+  <script>
+    document.getElementById('bundle-form').addEventListener('submit', function(event){
+      event.preventDefault();
+      document.getElementById('notice').textContent = 'Your request form is ready, but ordering is not active yet. The Data Mines API and a secure payment flow must be connected before customers can buy bundles.';
+    });
+  </script>
+</body>
+</html>
